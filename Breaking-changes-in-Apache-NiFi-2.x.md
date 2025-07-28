@@ -12,4 +12,4 @@ A list of all deprecated components, features and some available alternatives ca
 
 ## Upgrade Advisor
 
-To identify issues with upgrade to 2.x, [Upgrade Advisor](https://nifi.apache.org/dev/upgrade-advisor) was created. Upgrade Advisor is a script that generates a report that lists all deprecated components and features from exported nifi configuration.
+To identify issues with upgrade to 2.x, [Upgrade Advisor](https://github.com/Netcracker/qubership-nifi/blob/main/dev/upgrade-advisor) was created. Upgrade Advisor is a script that generates a report that lists all deprecated components and features from exported nifi configuration.
