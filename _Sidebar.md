@@ -3,4 +3,4 @@
     * [Monitoring changes in Apache NiFi 2.x](https://github.com/Netcracker/qubership-nifi/wiki/Monitoring-changes-in-Apache-NiFi-2.x)
     * [Breaking changes in Apache NiFi 2.x](https://github.com/Netcracker/qubership-nifi/wiki/Breaking-changes-in-Apache-NiFi-2.x)
     * [Cluster Configuration Changes in Apache NiFi 2.x](https://github.com/Netcracker/qubership-nifi/wiki/Cluster-Configuration-Changes-in-Apache-NiFi-2.x)
-    * [qubership‐nifi 2.x Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.x-Upgrade-Notes)
+    * [qubership‐nifi 2.0.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.0.0-Upgrade-Notes)
