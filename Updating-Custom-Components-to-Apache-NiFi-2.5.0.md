@@ -1,13 +1,13 @@
 # Updating Custom Components to Apache NiFi 2.5.0
 
-This document outlines the necessary steps to update custom Apache NiFi components (processors, controller services, reporting tasks, etc.) to be compatible with Apache NiFi version **2.5.0**. The changes primarily involve dependency management, annotations, and expression language handling.
+This document outlines the steps required to update custom Apache NiFi components (processors, controller services, reporting tasks, etc.) for compatibility with Apache NiFi version **2.5.0**. The main changes involve dependency management, annotations, and expression language handling.
 
 ## Dependency Updates
-### Update NiFi Version in `pom.xml`.
+### Update NiFi Version in `pom.xml`
 
-Depending on your configuration, update the NiFi version in property or dependencies in your root `pom.xml` file or in all `pom.xml` files throught the project.
+Depending on your configuration, update the NiFi version property or dependencies in your root `pom.xml` file, or in all `pom.xml` files throught the project.
 
-For example, if you are using properties to manage versions, update the `nifi.version` property:
+For example, if you use properties to manage versions, update the `nifi.version` property:
 ```xml
 <properties>
 ...
@@ -16,7 +16,7 @@ For example, if you are using properties to manage versions, update the `nifi.ve
 </properties>
 ```
 
-### Explicitly Declare `nifi-api` dependency.
+### Explicitly Declare `nifi-api` dependency
 
 Starting with NiFi 2.x, the `nifi-api` module has been separated into its own JAR file. Therefore, any module that contains custom NiFi components (processors, controller services or reporting tasks) must add a dependency on `nifi-api`:
 
@@ -36,7 +36,7 @@ For Apache NiFi 2.5.0, the compatible `nifi-api` version is `2.2.0`.
 
 The `@EventDriven` annotation is no longer supported in NiFi 2.x. Event-driven scheduling is now configured exclusively through the `Scheduling Strategy` dropdown in the NiFi UI (under the processor’s scheduling tab).
 
-Therefore, remove all instances of the following annotation from your processor classes:
+Remove all instances of the following annotation from your processor classes:
 ```java
 @EventDriven
 ```
@@ -44,9 +44,9 @@ Failure to remove this annotation will result in compilation errors.
 
 ### Update Expression Language Scope
 
-NiFi 2.x no longer uses the `VariableRegistry` for expression language resolution. Instead, expression language evaluation now relies on the execution environment (e.g., flow file attributes, process group variables, etc.).
+NiFi 2.x no longer uses the `VariableRegistry` for expression language resolution. Instead, expression language evaluation now relies on environment variables.
 
-Consequently, replace any usage of:
+Replace any usage of:
 ```java
 ExpressionLanguageScope.VARIABLE_REGISTRY
 ```
