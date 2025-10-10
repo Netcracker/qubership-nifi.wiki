@@ -1,6 +1,6 @@
-# qubership-nifi 2.x Upgrade Notes
+# qubership-nifi 2.0.0 Upgrade Notes
 
-qubership-nifi 2.x includes upgrade to Apache NiFi 2.5.0 that may affect existing deployments. This document outlines the key upgrade notes to help ensure a smooth transition to the new version.
+qubership-nifi 2.0.0 includes upgrade to Apache NiFi 2.5.0 that may affect existing deployments. This document outlines the key upgrade notes to help ensure a smooth transition to the new version.
 
 ## Notable Changes
 
