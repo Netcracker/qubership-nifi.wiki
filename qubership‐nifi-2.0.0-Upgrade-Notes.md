@@ -17,3 +17,5 @@ qubership-nifi 2.0.0 includes an upgrade to Apache NiFi 2.5.0, which may affect 
     2. `./assets` - contains assets (various files used within flows) loaded via NiFi API (directory path is defined by property `nifi.asset.manager.properties.directory` in `nifi.properties`).
 
 - Apache NiFi 2.x prohibits changing the key used to encrypt sensitive properties. Therefore, `NIFI_NEW_SENSITIVE_KEY` environment variable should not be changed after first deploy. Any change to it would cause an error. `NIFI_PREVIOUS_SENSITIVE_KEY` environment variable is ignored in qubership-nifi 2.x version.
+
+- PrometheusReportingTask is deprecated and removed in NiFi 2.x. See the [Monitoring changes in Apache NiFi 2.x](https://github.com/Netcracker/qubership-nifi/wiki/Monitoring-changes-in-Apache-NiFi-2.x) page for details. Some of the metrics that were used from PrometheusReportingTask are now available in ComponentPrometheusReportingTask.
