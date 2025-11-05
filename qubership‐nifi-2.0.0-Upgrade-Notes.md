@@ -19,3 +19,24 @@ qubership-nifi 2.0.0 includes an upgrade to Apache NiFi 2.5.0, which may affect 
 - Apache NiFi 2.x prohibits changing the key used to encrypt sensitive properties. Therefore, `NIFI_NEW_SENSITIVE_KEY` environment variable should not be changed after first deploy. Any change to it would cause an error. `NIFI_PREVIOUS_SENSITIVE_KEY` environment variable is ignored in qubership-nifi 2.x version.
 
 - PrometheusReportingTask is deprecated and removed in NiFi 2.x. See the [Monitoring changes in Apache NiFi 2.x](https://github.com/Netcracker/qubership-nifi/wiki/Monitoring-changes-in-Apache-NiFi-2.x) page for details. Some of the metrics that were used from PrometheusReportingTask are now available in ComponentPrometheusReportingTask.
+
+- Apache NiFi 2.x relies on Jetty 12.x, which by default has `jetty.ssl.sniHostCheck` property set to `true`. As a result, HTTPS liveness and readiness probes set like below:
+```
+            livenessProbe:
+              httpGet:
+                path: "/"
+                port: web
+                scheme: HTTPS
+```
+will fail with status code = 400. To avoid these errors, you need to add httpHeaders section to probes like below (where `<common-nifi-hostname>` must be replaced with some hostname included in nifi server TLS certificate Subject Alternative Names (SANs) and common for all cluster nodes):
+```
+            livenessProbe:
+              httpGet:
+                path: "/"
+                port: web
+                scheme: HTTPS
+                httpHeaders:
+                - name: Host
+                  value: "<common-nifi-hostname>"
+```
+See the [Jetty documentation](https://jetty.org/docs/jetty/12/operations-guide/protocols/index.html#ssl-sni) for more details on property `jetty.ssl.sniHostCheck` and its behavior.
