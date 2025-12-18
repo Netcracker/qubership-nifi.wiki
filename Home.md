@@ -8,4 +8,4 @@ Table below provides version mapping between qubership-nifi versions and Apache 
 |---------------------------------|------------------------------|
 | 1.x.x                           | 1.28.1                       |
 | 2.0.x                           | 2.5.0                        |
-| 2.2.x                           | 2.6.0                        |
+| 2.2.x-...                       | 2.6.0                        |
