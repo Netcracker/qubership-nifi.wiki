@@ -40,3 +40,5 @@ will fail with status code = 400. To avoid these errors, you need to add httpHea
                   value: "<common-nifi-hostname>"
 ```
 See the [Jetty documentation](https://jetty.org/docs/jetty/12/operations-guide/protocols/index.html#ssl-sni) for more details on property `jetty.ssl.sniHostCheck` and its behavior.
+
+- Apache NiFi 2.5.0 and newer allow to start Invalid processors, but only indirectly by starting parent process group or by enabling the controller service with option to start related components. The reasoning for this behavior is explained in [defect NIFI-14999](https://issues.apache.org/jira/browse/NIFI-14999). As a result of this change, after the process group is started invalidCount on it will become 0, although individual processors can still be invalid. If client code relies on invalidCount from the process group, then it need to be captured before starting process group.
