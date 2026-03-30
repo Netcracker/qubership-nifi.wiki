@@ -1,3 +1,24 @@
 # qubership-nifi 2.4.0 Upgrade Notes
 
 qubership-nifi 2.4.0 includes an upgrade to Apache NiFi 2.7.2, which may affect existing deployments. This document outlines the key upgrade notes to help ensure a smooth transition to the new version.
+
+## Property changes in Apache NiFi components
+
+Apache NiFi 2.7.2 brings changes for properties in multiple components. Full list of changes compared with Apache NiFi 2.6.0 is available on [Apache NiFi 2.7.2 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.7.2-Component-Properties-Delta) page.
+These changes are done in scope of Epic [NIFI-14863](https://issues.apache.org/jira/browse/NIFI-14863).
+
+NiFi components modified by these changes contain `migrateProperties` method, which can handle migration from old properties to new.
+When importing versioned flow from Registry or uploading process group via upload API (`/nifi-api/process-groups/{pgId}/process-groups/upload`) or UI, `migrateProperties` is automatically applied making process group configuration valid, but creating local changes for versioned process groups. Create APIs (e.g. `/nifi-api/process-groups/${pgId}/controller-services`) do not call `migrateProperties` and input JSON must be adapted to target NiFi version before the call.
+
+### Recommendations for process groups
+
+1. if only the latest version must be supported: after upgrade commit all local changes that were applied automatically.
+2. if multiple Apache NiFi versions must be supported:
+    1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
+    2. Option 2: keep two flow versions. One for Apache NiFi 2.7.2+ and another for older versions.
+
+### Recommendations for controller services/reporting tasks created via create APIs
+1. if only the latest version must be supported: after upgrade export controller service/reporting task and use new version.
+2. if multiple Apache NiFi versions must be supported:
+    1. Option 1: use [update-scripts-prop-2.x](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-prop-2.x) to update resource export before calling create operation.
+    2. Option 2: keep two resource versions. One for Apache NiFi 2.7.2+ and another for older versions.
