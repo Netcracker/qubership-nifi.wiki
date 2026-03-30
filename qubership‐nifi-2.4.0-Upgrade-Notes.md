@@ -17,8 +17,9 @@ When importing versioned flow from Registry or uploading process group via uploa
     1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
     2. Option 2: keep two flow versions. One for Apache NiFi 2.7.2+ and another for older versions.
 
-### Recommendations for controller services/reporting tasks created via create APIs
-1. if only the latest version must be supported: after upgrade export controller service/reporting task and use new version.
+### Recommendations for controller services/reporting tasks
+1. if only the latest version must be supported: after upgrade export the component and use new version.
 2. if multiple Apache NiFi versions must be supported:
-    1. Option 1: use [update-scripts-prop-2.x](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-prop-2.x) to update resource export before calling create operation.
-    2. Option 2: keep two resource versions. One for Apache NiFi 2.7.2+ and another for older versions.
+    1. Option 1: move controller service into process group, then `migrateProperties` will work for it as for the rest of process group.
+    1. Option 2: use [update-scripts-prop-2.x](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-prop-2.x) to update resource export before calling create operation. These scripts cover all renames and deletes for controller service/reporting task properties, except for two controller services: GCPCredentialsControllerService, StandardS3EncryptionService - where complex migration logic is needed to set up replacing properties. For these two, either option #1 or option #3 must be used.
+    2. Option 3: keep two resource versions. One for Apache NiFi 2.7.2+ and another for older versions.
