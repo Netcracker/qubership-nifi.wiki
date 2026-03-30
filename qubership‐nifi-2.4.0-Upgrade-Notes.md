@@ -2,6 +2,10 @@
 
 qubership-nifi 2.4.0 includes an upgrade to Apache NiFi 2.7.2, which may affect existing deployments. This document outlines the key upgrade notes to help ensure a smooth transition to the new version.
 
+## Updating Custom Components to Apache NiFi 2.7.2
+
+Refer to recommendations provided on the page [Updating Custom Components to Apache NiFi 2.7.2](https://github.com/Netcracker/qubership-nifi/wiki/Updating-Custom-Components-to-Apache-NiFi-2.7.2).
+
 ## Property changes in Apache NiFi components
 
 Apache NiFi 2.7.2 brings changes for properties in multiple components. Full list of changes compared with Apache NiFi 2.6.0 is available on [Apache NiFi 2.7.2 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.7.2-Component-Properties-Delta) page.
