@@ -9,3 +9,4 @@
     * [qubership‐nifi 2.4.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.4.0-Upgrade-Notes)
         * [Updating Custom Components to Apache NiFi 2.7.2](https://github.com/Netcracker/qubership-nifi/wiki/Updating-Custom-Components-to-Apache-NiFi-2.7.2)
         * [Apache NiFi 2.7.2 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.7.2-Component-Properties-Delta)
+    * [qubership‐nifi 2.5.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.5.0-Upgrade-Notes)
