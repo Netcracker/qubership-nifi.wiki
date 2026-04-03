@@ -1,4 +1,4 @@
-# NiFi Component Properties Delta Report
+# Apache NiFi 2.5.0 Component Properties Delta
 
 ## Summary
 
