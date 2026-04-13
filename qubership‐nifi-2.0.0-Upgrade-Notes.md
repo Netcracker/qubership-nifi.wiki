@@ -42,3 +42,26 @@ will fail with status code = 400. To avoid these errors, you need to add httpHea
 See the [Jetty documentation](https://jetty.org/docs/jetty/12/operations-guide/protocols/index.html#ssl-sni) for more details on property `jetty.ssl.sniHostCheck` and its behavior.
 
 - Apache NiFi 2.5.0 and newer allow to start Invalid processors, but only indirectly by starting parent process group or by enabling the controller service with option to start related components. The reasoning for this behavior is explained in [defect NIFI-14999](https://issues.apache.org/jira/browse/NIFI-14999). As a result of this change, after the process group is started invalidCount on it will become 0, although individual processors can still be invalid. If client code relies on invalidCount from the process group, then it need to be captured before starting process group.
+
+## Property changes in Apache NiFi components
+
+Apache NiFi 2.5.0 brings changes for properties in multiple components. Full list of changes compared with Apache NiFi 1.28.1 is available on [Apache NiFi 2.5.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.5.0-Component-Properties-Delta) page.
+
+Most NiFi components modified by these changes contain `migrateProperties` method, which can handle migration from old properties to new.
+When importing versioned flow from Registry or uploading process group via upload API (`/nifi-api/process-groups/{pgId}/process-groups/upload`) or UI, `migrateProperties` is automatically applied making process group configuration valid, but creating local changes for versioned process groups. Create APIs (e.g. `/nifi-api/process-groups/${pgId}/controller-services`) do not call `migrateProperties` and input JSON must be adapted to target NiFi version before the call.
+
+### Recommendations for process groups
+
+1. if only the latest version must be supported: after upgrade commit all local changes that were applied automatically.
+2. if multiple Apache NiFi versions must be supported:
+    1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
+    2. Option 2: keep two flow versions. One for Apache NiFi 2.5.0+ and another for older versions.
+
+Note: property `version` rename to `Version` for TagS3Object processor is not handled by `migrateProperties` method. If it's used in the process group, two versions must be used to support both old and new versions.
+
+### Recommendations for controller services/reporting tasks
+1. if only the latest version must be supported: after upgrade export the component and use new version.
+2. if multiple Apache NiFi versions must be supported:
+    1. Option 1: move controller service into process group, then `migrateProperties` will work for it as for the rest of process group.
+    1. Option 2: use [update-scripts-prop-2.x](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-prop-2.x) to update resource export before calling create operation. These scripts cover all renames and deletes for controller service/reporting task properties.
+    2. Option 3: keep two resource versions. One for Apache NiFi 2.5.0+ and another for older versions.
