@@ -19,3 +19,12 @@ When importing versioned flow from Registry or uploading process group via uploa
 2. if multiple Apache NiFi versions must be supported:
     1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
     2. Option 2: keep two flow versions. One for Apache NiFi 2.9.0+ and another for older versions.
+
+## Known issues
+
+Apache NiFi JIRA contains several issues reported for Apache NiFi 2.9.0.
+Notable issues are:
+
+1. [NIFI-15840](https://issues.apache.org/jira/browse/NIFI-15840) - ExecuteGroovyScript fails with error, if `Failure Strategy` property is set to `transfer to failure`. In previous versions it worked fine.
+2. [NIFI-15841](https://issues.apache.org/jira/browse/NIFI-15841) - commit/revert for parent process group fails, if nested versioned process groups are not committed/reverted first.
+3. [NIFI-15863](https://issues.apache.org/jira/browse/NIFI-15863) - edits for component properties, that were migrated, might not reflect as changes in versioned process groups. WA: add some other change to be able to commit changes to registry.
