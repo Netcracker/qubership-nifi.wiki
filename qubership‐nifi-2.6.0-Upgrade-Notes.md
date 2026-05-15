@@ -20,6 +20,16 @@ When importing versioned flow from Registry or uploading process group via uploa
     1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
     2. Option 2: keep two flow versions. One for Apache NiFi 2.9.0+ and another for older versions.
 
+## Connector Assets Directory
+
+New directory have been added in Apache NiFi 2.9.0 for Connector's assets loaded via the NiFi API. 
+If you plan to create Connectors and use assets in them, you may need to mount new directory 
+as volume in the Docker container to ensure they persist between restarts. 
+
+New directory is:
+- `./connector_assets` - contains Connector-related assets, i.e. files used by Apache NiFi flows managed by Connectors, loaded via API.
+  Directory path is defined by property `nifi.connector.asset.manager.properties.directory`.
+
 ## Known issues
 
 Apache NiFi JIRA contains several issues reported for Apache NiFi 2.9.0.
