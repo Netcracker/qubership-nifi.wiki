@@ -4,17 +4,17 @@
 
 | Metric | Count |
 |--------|------:|
-| Total changes | 46 |
-| Renamed properties | 4 |
-| Deleted properties | 4 |
-| Added properties | 38 |
+| Total changes | 44 |
+| Renamed properties | 6 |
+| Deleted properties | 2 |
+| Added properties | 36 |
 | Affected components | 26 |
 
 ### Changes by Component Type
 
 | Component Type | Renamed | Deleted | Added | Total |
 |----------------|--------:|--------:|------:|------:|
-| Processors | 4 | 4 | 27 | 35 |
+| Processors | 6 | 2 | 25 | 33 |
 | Controller Services | 0 | 0 | 11 | 11 |
 | Reporting Tasks | 0 | 0 | 0 | 0 |
 
@@ -37,13 +37,12 @@
 
 | Change Type | Old Display Name | New Display Name | Old Api Name | New Api Name |
 |-------------|------------------|------------------|--------------|--------------|
-| deleted | Max Bytes to Buffer |  | Max Bytes to Buffer |  |
+| rename | Max Bytes to Buffer | Max Batch Size | Max Bytes to Buffer | Max Batch Size |
 | deleted | Checkpoint Interval |  | Checkpoint Interval |  |
 | deleted | Metrics Publishing |  | Metrics Publishing |  |
 | added |  | Message Demarcator |  | Message Demarcator |
 | added |  | Max Records Per Request |  | Max Records Per Request |
 | added |  | Max Batch Duration |  | Max Batch Duration |
-| added |  | Max Batch Size |  | Max Batch Size |
 | added |  | Endpoint Override URL |  | Endpoint Override URL |
 
 ### DeleteSFTP
@@ -123,9 +122,8 @@
 
 | Change Type | Old Display Name | New Display Name | Old Api Name | New Api Name |
 |-------------|------------------|------------------|--------------|--------------|
-| deleted | Batch Size |  | Batch Size |  |
+| rename | Batch Size | Max FlowFiles Per Batch | Batch Size | Max FlowFiles Per Batch |
 | added |  | Input Content Format |  | Input Content Format |
-| added |  | Max FlowFiles Per Batch |  | Max FlowFiles Per Batch |
 | added |  | Max Batch Size |  | Max Batch Size |
 | added |  | Suppress Nulls |  | Suppress Nulls |
 | added |  | Identifier Field |  | Identifier Field |
@@ -201,4 +199,3 @@
 ## Reporting Tasks
 
 _No changes detected._
-
