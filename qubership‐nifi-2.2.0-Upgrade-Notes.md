@@ -15,11 +15,11 @@ When importing versioned flow from Registry or uploading process group via uploa
 
 ### Recommendations for process groups
 
-1. if only the latest version must be supported: after upgrade commit all local changes that were applied automatically.
-2. if multiple Apache NiFi versions must be supported:
+1. If only the latest version must be supported: after upgrade commit all local changes that were applied automatically.
+2. If multiple Apache NiFi versions must be supported:
     1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
     2. Option 2: keep two flow versions. One for Apache NiFi 2.6.0+ and another for older versions.
-3. alternatively, apply [update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with `--properties` option before importing versioned flow. It renames all properties and deletes properties that do not have complex `migrateProperties` logic, as well as deletes propertyDescriptors for not set properties with complex `migrateProperties` logic. This script eliminates most of local changes after import, but not all of them, some complex logic inside `migrateProperties` may still apply and change properties.
+3. Alternatively, apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--properties` option before importing the versioned flow. The script renames all properties and deletes those that have no complex `migrateProperties` logic. It also deletes `propertyDescriptors` for unset properties that do have complex `migrateProperties` logic. The script eliminates most local changes after import, but not all: some complex logic inside `migrateProperties` may still run and change properties.
 
 ### Recommendations for controller services/reporting tasks
 1. if only the latest version must be supported: after upgrade export the component and use new version.
@@ -27,3 +27,13 @@ When importing versioned flow from Registry or uploading process group via uploa
     1. Option 1: move controller service into process group, then `migrateProperties` will work for it as for the rest of process group.
     1. Option 2: use [update-scripts-prop-2.x](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-prop-2.x) to update resource export before calling create operation. These scripts cover all renames and deletes for controller service/reporting task properties.
     2. Option 3: keep two resource versions. One for Apache NiFi 2.6.0+ and another for older versions.
+
+## Broken external controller service resolution by name
+
+Since 1.x, Apache NiFi's versioned flows support external controller services and can resolve them by either ID or name.
+In Apache NiFi 2.x, this mechanism may not work correctly when a versioned flow is imported from an older export and the migrateProperties method logic is applied to migrate properties. Name-based resolution then fails if the property was migrated (for example, renamed).
+
+### Mitigation options
+
+1. Apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--external-cs` option before importing the versioned flow. It looks up external controller services by name on the root PG and updates the IDs inside the versioned flow to match the target Apache NiFi instance. If the export contains no external controller services, this step is skipped.
+2. Apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--properties` option before importing the versioned flow. It renames all properties in the versioned flow export, using the source Apache NiFi version (from the export), the target Apache NiFi instance version, and a predefined list of renames between versions.
