@@ -20,6 +20,7 @@ When importing versioned flow from Registry or uploading process group via uploa
 2. if multiple Apache NiFi versions must be supported:
     1. Option 1: adapt to presence of local changes that cannot be reverted, i.e. recreate process group, when upgrade is needed.
     2. Option 2: keep two flow versions. One for Apache NiFi 2.7.2+ and another for older versions.
+3. alternatively, apply [update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with `--properties` option before importing versioned flow. It renames all properties and deletes properties that do not have complex `migrateProperties` logic, as well as deletes propertyDescriptors for not set properties with complex `migrateProperties` logic. This script eliminates most of local changes after import, but not all of them, some complex logic inside `migrateProperties` may still apply and change properties.
 
 ### Recommendations for controller services/reporting tasks
 1. if only the latest version must be supported: after upgrade export the component and use new version.
