@@ -22,3 +22,25 @@ In Apache NiFi 2.x, this mechanism may not work correctly when a versioned flow 
 
 1. Apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--external-cs` option before importing the versioned flow. It looks up external controller services by name on the root PG and updates the IDs inside the versioned flow to match the target Apache NiFi instance. If the export contains no external controller services, this step is skipped.
 2. Apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--properties` option before importing the versioned flow. It renames all properties in the versioned flow export, using the source Apache NiFi version (from the export), the target Apache NiFi instance version, and a predefined list of renames between versions.
+
+## Breaking changes in Apache NiFi API specification
+
+Upgrade to Apache NiFi 2.10.0 brings the following breaking changes for API specification:
+1. Removal of restricted components support (declared as deprecated in 2.9.0). Done in [NIFI-15845](https://issues.apache.org/jira/browse/NIFI-15845). Removes `/restricted-components` requirements from method `security` fields in OpenAPI specification. Affected paths:
+    - /nifi-api/controller/controller-services
+    - /nifi-api/controller/flow-analysis-rules
+    - /nifi-api/controller/parameter-providers
+    - /nifi-api/controller/reporting-tasks
+    - /nifi-api/process-groups/*/controller-services
+    - /nifi-api/process-groups/*/processors
+    - /nifi-api/process-groups/*/replace-requests
+    - /nifi-api/process-groups/*/snippet-instance
+    - /nifi-api/versions/revert-requests/process-groups/*
+    - /nifi-api/versions/update-requests/process-groups/*
+2. Authorization Standardization for Verify Configuration Methods. Done in [NIFI-15875](https://issues.apache.org/jira/browse/NIFI-15875). Mostly replaces Read with Write requirement for resource itself and adds Read access requirement for referenced resources (e.g. referenced controller services) in method `security` fields in OpenAPI specification for APIs used in configuration verification. Affected paths:
+    - /nifi-api/controller/flow-analysis-rules/*/config/verification-requests
+    - /nifi-api/controller/registry-clients/*/config/verification-requests
+    - /nifi-api/controller-services/*/config/verification-requests
+    - /nifi-api/parameter-providers/*/config/verification-requests
+    - /nifi-api/processors/*/config/verification-requests
+    - /nifi-api/reporting-tasks/*/config/verification-requests
