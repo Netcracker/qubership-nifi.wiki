@@ -8,7 +8,7 @@ Refer to recommendations provided on the page [Updating Custom Components to Apa
 
 ## Property changes in Apache NiFi components
 
-Apache NiFi 2.10.0 brings changes for properties in multiple components. Full list of changes compared with Apache NiFi 2.7.2 is available on [Apache NiFi 2.10.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.10.0-Component-Properties-Delta) page.
+Apache NiFi 2.10.0 brings changes for properties in multiple components. Full list of changes compared with Apache NiFi 2.9.0 is available on [Apache NiFi 2.10.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.10.0-Component-Properties-Delta) page.
 
 NiFi components modified by these changes contain `migrateProperties` method, which can handle migration from old properties to new.
 When importing versioned flow from Registry or uploading process group via upload API (`/nifi-api/process-groups/{pgId}/process-groups/upload`) or UI, `migrateProperties` is automatically applied making process group configuration valid, but creating local changes for versioned process groups. Create APIs (e.g. `/nifi-api/process-groups/${pgId}/controller-services`) do not call `migrateProperties` and input JSON must be adapted to target NiFi version before the call.
