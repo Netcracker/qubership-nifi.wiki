@@ -23,6 +23,15 @@ In Apache NiFi 2.x, this mechanism may not work correctly when a versioned flow 
 1. Apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--external-cs` option before importing the versioned flow. It looks up external controller services by name on the root PG and updates the IDs inside the versioned flow to match the target Apache NiFi instance. If the export contains no external controller services, this step is skipped.
 2. Apply [the update script for 2.x flows](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-flow-2.x) with the `--properties` option before importing the versioned flow. It renames all properties in the versioned flow export, using the source Apache NiFi version (from the export), the target Apache NiFi instance version, and a predefined list of renames between versions.
 
+## Restricted Component Authorization removal
+
+Restricted Component Authorization was removed in Apache NiFi 2.10.0. For more details refer to Apache NiFi JIRA issue [NIFI-15845](https://issues.apache.org/jira/browse/NIFI-15845).
+
+Apache NiFi Policies API endpoints still accept resources for restricted components (`/restricted-components/***`).
+Existing restricted component policies in authorizations.xml also do not cause any issues on startup or during runtime.
+However, most restricted component policies are no longer displayed in UI and cannot be created/modified via UI.
+The only exception is option = `regardless of restrictions`, i.e. policy with resource = `/restricted-components`, it's still available and can be created/modified in UI.
+
 ## Breaking changes in Apache NiFi API specification
 
 Upgrade to Apache NiFi 2.10.0 brings the following breaking changes for API specification:
