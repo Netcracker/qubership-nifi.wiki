@@ -16,6 +16,7 @@
     * [qubership‐nifi 2.6.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.6.0-Upgrade-Notes)
         * [Updating Custom Components to Apache NiFi 2.9.0](https://github.com/Netcracker/qubership-nifi/wiki/Updating-Custom-Components-to-Apache-NiFi-2.9.0)
         * [Apache NiFi 2.9.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.9.0-Component-Properties-Delta)
+    * [qubership‐nifi 2.7.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.7.0-Upgrade-Notes)
     * [qubership‐nifi 2.8.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.8.0-Upgrade-Notes)
         * [Updating Custom Components to Apache NiFi 2.10.0](https://github.com/Netcracker/qubership-nifi/wiki/Updating-Custom-Components-to-Apache-NiFi-2.10.0)
         * [Apache NiFi 2.10.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.10.0-Component-Properties-Delta)		
