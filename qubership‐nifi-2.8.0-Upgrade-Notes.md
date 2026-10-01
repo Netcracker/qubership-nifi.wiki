@@ -59,4 +59,4 @@ Upgrade to Apache NiFi 2.10.0 brings the following breaking changes for API spec
 Apache NiFi JIRA contains several issues reported for Apache NiFi 2.10.0.
 Notable issues are:
 
-1. [NIFI-16043](https://issues.apache.org/jira/browse/NIFI-16043) - Redis optimistic-locking transactions that read a value between WATCH and MULTI fail with "Incorrect number of transaction results; Expected: 3 Actual: 2", which breaks DetectDuplicate and Wait/Notify with the Redis DistributedMapCacheClient. In previous versions it worked fine.
+1. [NIFI-16043](https://issues.apache.org/jira/browse/NIFI-16043) - Redis optimistic-locking transactions that read a value between WATCH and MULTI fail with an error, which breaks DetectDuplicate and Wait/Notify with the Redis DistributedMapCacheClient. In previous versions it worked fine.
