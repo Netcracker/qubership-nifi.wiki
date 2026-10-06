@@ -11,4 +11,5 @@ Table below provides version mapping between qubership-nifi versions and Apache 
 | 2.2.x-2.3.x                     | 2.6.0                        |
 | 2.4.x-2.5.x                     | 2.7.2                        |
 | 2.6.x-2.7.x                     | 2.9.0                        |
-| 2.8.x-...                       | 2.10.0                       |
+| 2.8.x                           | 2.10.0                       |
+| 2.9.x-...                       | 2.12.0                       |
