@@ -21,7 +21,8 @@ ${OJDBC_DRIVER_LOCATION:replaceEmpty(${NIFI_HOME:append('/nifi-config-template')
 
 The expression works on both old and new qubership-nifi versions. On 2.8.6 and later, it resolves to the files in
 `OJDBC_DRIVER_LOCATION`. On earlier versions, where the variable is not defined, it resolves to the
-`nifi-config-template` directory. That directory exists and contains no JAR files, so the property stays valid, jdbc driver is still loaded from `$NIFI_HOME/lib` directory.
+`nifi-config-template` directory. That directory exists and contains no JAR files, so the property stays valid, and
+the pool loads the driver from `${NIFI_HOME}/lib`, where earlier versions keep it.
 
 If a flow targets only qubership-nifi 2.8.6 and later, you can set Database Driver Location(s) to
 `${OJDBC_DRIVER_LOCATION}`.
@@ -38,7 +39,29 @@ The update skips a pool that already has a driver location, including the old pa
 `/opt/nifi/nifi-current/lib/ojdbc8.jar`, and a pool that sets the driver class through a parameter or Expression
 Language. Set the driver location on these pools by hand.
 
+### Driver class not found error
+
+A pool that uses the Oracle driver and has no Database Driver Location(s) fails to enable. For a DBCPConnectionPool,
+NiFi logs this error:
+
+```text
+DBCPConnectionPool[id=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx] Failed to invoke @OnEnabled method: org.apache.nifi.processor.exception.ProcessException: JDBC driver class 'oracle.jdbc.OracleDriver' not found.
+- Caused by: java.lang.ClassNotFoundException: oracle.jdbc.OracleDriver
+
+org.apache.nifi.processor.exception.ProcessException: JDBC driver class 'oracle.jdbc.OracleDriver' not found.
+...
+Caused by: java.lang.ClassNotFoundException: oracle.jdbc.OracleDriver
+    at java.base/java.net.URLClassLoader.findClass(Unknown Source)
+    at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+    at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+...
+```
+
+To fix the error, set Database Driver Location(s) on the pool to the expression above and enable the pool again.
+
 ### Flows and controller services imported later
 
 The startup update does not apply to a flow or a controller service imported after the first startup. Before you
-import an export into qubership-nifi, run [the Oracle driver location update script](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-ojdbc-location) on it.
+import an export into qubership-nifi, run
+[the Oracle driver location update script](https://github.com/Netcracker/qubership-nifi/tree/main/dev/update-scripts-ojdbc-location)
+on it.
