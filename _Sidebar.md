@@ -25,3 +25,5 @@
     * [qubership‐nifi 2.9.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.9.0-Upgrade-Notes)
         * [Apache NiFi 2.12.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.10.0-Component-Properties-Delta)
     * [qubership‐nifi 2.10.2 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.10.2-Upgrade-Notes)
+    * [qubership‐nifi 2.11.0 Upgrade Notes](https://github.com/Netcracker/qubership-nifi/wiki/qubership‐nifi-2.11.0-Upgrade-Notes)
+        * [Apache NiFi 2.13.0 Component Properties Delta](https://github.com/Netcracker/qubership-nifi/wiki/Apache-NiFi-2.13.0-Component-Properties-Delta)
